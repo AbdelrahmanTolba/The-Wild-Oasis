@@ -1,13 +1,14 @@
 import { useState } from "react";
 import { Controller, useForm } from "react-hook-form";
 import styled from "styled-components";
-import { differenceInDays, format, parseISO } from "date-fns";
+import { addDays, differenceInDays, format, parseISO } from "date-fns";
 
 import Form from "../../ui/Form";
 import FormRow from "../../ui/FormRow";
 import Input from "../../ui/Input";
 import Select from "../../ui/Select";
 import Textarea from "../../ui/Textarea";
+import DatePicker from "../../ui/DatePicker";
 import Checkbox from "../../ui/Checkbox";
 import Button from "../../ui/Button";
 
@@ -384,20 +385,23 @@ function CreateBookingForm({ onCloseModal }) {
       )}
 
       <FormRow label="Arrival" error={errors?.startDate?.message}>
-        <Input
+        <Controller
           id="startDate"
-          type="date"
-          disabled={isWorking}
-          {...register("startDate", { required: "Choose an arrival date" })}
+          name="startDate"
+          control={control}
+          rules={{ required: "Choose an arrival date" }}
+          render={({ field: { ref, ...field } }) => (
+            <DatePicker id="startDate" placeholder="Pick arrival" {...field} />
+          )}
         />
       </FormRow>
 
       <FormRow label="Departure" error={errors?.endDate?.message}>
-        <Input
+        <Controller
           id="endDate"
-          type="date"
-          disabled={isWorking}
-          {...register("endDate", {
+          name="endDate"
+          control={control}
+          rules={{
             required: "Choose a departure date",
             validate: (value) => {
               if (!value) return "Choose a departure date";
@@ -408,7 +412,17 @@ function CreateBookingForm({ onCloseModal }) {
                 "Departure has to be at least one night after arrival"
               );
             },
-          })}
+          }}
+          render={({ field: { ref, ...field } }) => (
+            <DatePicker
+              id="endDate"
+              placeholder="Pick departure"
+              minDate={
+                startDate ? addDays(parseISO(startDate), 1) : undefined
+              }
+              {...field}
+            />
+          )}
         />
       </FormRow>
 
