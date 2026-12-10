@@ -128,3 +128,32 @@ export async function deleteBooking(id) {
   }
   return data;
 }
+
+export async function getCabinBookings(cabinId) {
+  const { data, error } = await supabase
+    .from("bookings")
+    .select("id, startDate, endDate, status")
+    .eq("cabinId", cabinId);
+
+  if (error) {
+    console.error(error);
+    throw new Error("Cabin availability could not be checked");
+  }
+
+  return data;
+}
+
+export async function createBooking(newBooking) {
+  const { data, error } = await supabase
+    .from("bookings")
+    .insert([newBooking])
+    .select()
+    .single();
+
+  if (error) {
+    console.error(error);
+    throw new Error("New booking could not be created");
+  }
+
+  return data;
+}
