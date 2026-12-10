@@ -6,8 +6,10 @@ export function useOutsideClick(handler) {
   useEffect(
     function () {
       function handleClick(e) {
-        e.preventPropagation();
-        if (ref.current && !ref.current.contains(e.target)) handler();
+        if (ref.current && !ref.current.contains(e.target)) {
+          e.stopPropagation();
+          handler();
+        }
       }
       document.addEventListener("click", handleClick);
 
