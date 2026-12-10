@@ -1,8 +1,14 @@
 import { createClient } from "@supabase/supabase-js";
 
-export const supabaseUrl = "https://eshhlezdipmgmfqoaxvm.supabase.co";
+// Config comes from env vars at build time (Vercel project settings, or a local
+// .env file for development). The fallbacks keep a plain clone working, and
+// both values are public by design, they ship in the client bundle anyway.
+export const supabaseUrl =
+  import.meta.env.VITE_SUPABASE_URL || "https://rpqaudusgcpeezgabtaj.supabase.co";
 const supabaseKey =
-  "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImVzaGhsZXpkaXBtZ21mcW9heHZtIiwicm9sZSI6ImFub24iLCJpYXQiOjE2OTgzMzQxMTYsImV4cCI6MjAxMzkxMDExNn0.G_BkrjKVIHDSyCNbBQINaXeswir822FiloqrX8gzLNs";
+  import.meta.env.VITE_SUPABASE_ANON_KEY ||
+  "sb_publishable_owchzyl5vx4M13tj4CQ5NQ_-ZQNzea2";
+
 const supabase = createClient(supabaseUrl, supabaseKey);
 
 export default supabase;
